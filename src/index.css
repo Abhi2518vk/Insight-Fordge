@@ -52,17 +52,11 @@
 }
 .animate-line-draw { stroke-dasharray: 500; animation: line-draw 15s linear infinite; }
 
-/* Give interactive cards and service choices a consistent blue hover highlight. */
-.glass-card:hover {
+/* Restrict the blue edge glow to the three service pillar cards only. */
+#services > div > div:nth-child(2) > button:hover {
   background-color: rgba(24, 28, 48, 0.96);
   border-color: rgba(79, 70, 229, 0.8);
   box-shadow: 0 12px 36px rgba(79, 70, 229, 0.18);
-}
-#services button:hover,
-header nav button:hover {
-  background-color: rgba(79, 70, 229, 0.16);
-  border-color: rgba(79, 70, 229, 0.7);
-  box-shadow: 0 8px 26px rgba(79, 70, 229, 0.14);
 }
 
 /* The fourth portfolio case study is the Student Peer Dashboard shown in the supplied screenshot. */
