@@ -1,221 +1,114 @@
 import React, { useState } from 'react';
-import { Terminal, Shield, Zap, RefreshCw, Layers, Database, Activity, Cpu } from 'lucide-react';
-import { DashboardDemo } from '../components/sandbox/DashboardDemo';
-import { CardGlass } from '../components/ui/CardGlass';
-import { BadgeTech } from '../components/ui/BadgeTech';
+import { ArrowDown, ArrowUpRight, BarChart3, Database, Layers, Shield, Terminal, Zap, Globe2 } from 'lucide-react';
+import { About } from './About';
+import { Services } from './Services';
+import { Portfolio } from './Portfolio';
+import { Insights } from './Insights';
+import { Contact } from './Contact';
 import { AuditModal } from '../components/ui/AuditModal';
 
 interface HomeProps {
   setCurrentPage: (page: string) => void;
 }
 
+const sectionHeading = (eyebrow: string, title: string, description: string) => (
+  <div className="max-w-3xl mb-12 flex flex-col gap-4">
+    <span className="font-mono text-xs text-accent-gold uppercase tracking-widest font-semibold">{eyebrow}</span>
+    <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary leading-tight">{title}</h2>
+    <p className="text-text-secondary text-base leading-relaxed">{description}</p>
+  </div>
+);
+
 export const Home: React.FC<HomeProps> = ({ setCurrentPage }) => {
   const [isAuditOpen, setIsAuditOpen] = useState(false);
 
   return (
     <div className="flex flex-col">
-      {/* Audit Modal */}
       <AuditModal isOpen={isAuditOpen} onClose={() => setIsAuditOpen(false)} />
 
-      {/* 1. Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-20 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-primary/10 via-bg-dark to-bg-dark">
-        {/* Subtle grid mesh background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f29370a_1px,transparent_1px),linear-gradient(to_bottom,#1f29370a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_at_center,white,transparent_75%)] pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10 w-full">
-          {/* Hero left content copy */}
+      <section id="home" className="scroll-mt-24 relative min-h-[78vh] flex items-center py-20 overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-primary/10 via-bg-dark to-bg-dark">
+        <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,#1f29370a_1px,transparent_1px),linear-gradient(to_bottom,#1f29370a_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
           <div className="lg:col-span-7 flex flex-col items-start gap-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-surface border border-border-custom shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
-              <span className="w-2 h-2 rounded-full bg-accent-gold animate-ping" />
-              <span className="font-mono text-[10px] uppercase tracking-widest text-accent-gold font-semibold">Boutique Technology Consulting & System Architecture</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bg-surface border border-border-custom">
+              <span className="w-2 h-2 rounded-full bg-accent-gold animate-pulse" />
+              <span className="font-mono text-[10px] uppercase tracking-widest text-accent-gold font-semibold">Technology consulting & system architecture</span>
             </div>
-
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-text-primary leading-[1.1]">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-secondary to-accent-gold">
-                Data Analytics, Software Development, and Business Intelligence Solutions.
-              </span>
+              Build better systems with <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-secondary to-accent-gold">Insight Forge.</span>
             </h1>
-
             <p className="text-text-secondary text-base sm:text-lg leading-relaxed max-w-xl">
-              We build custom web platforms, data dashboards, software applications, and automated business workflows. Our senior partners engineer reliable systems to solve your core operational bottlenecks.
+              We build custom web platforms, data dashboards, software applications, and automated business workflows—designed around the way your business works.
             </p>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mt-2">
-              <button
-                onClick={() => setIsAuditOpen(true)}
-                className="px-6 py-3.5 rounded-lg font-display text-sm font-medium bg-brand-primary text-text-primary hover:bg-brand-secondary transition-all duration-300 transform hover:scale-[1.02] shadow-[0_0_15px_rgba(79,70,229,0.25)] flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Terminal className="w-4 h-4" />
-                <span>Schedule a Tech & Systems Audit</span>
+            <div className="flex flex-col sm:flex-row gap-4 mt-2">
+              <button onClick={() => setIsAuditOpen(true)} className="px-6 py-3.5 rounded-lg font-display text-sm font-medium bg-brand-primary text-white hover:bg-brand-secondary transition-colors">
+                <span className="inline-flex items-center gap-2"><Terminal className="w-4 h-4" /> Schedule a technology audit</span>
               </button>
-              <button
-                onClick={() => setCurrentPage('services')}
-                className="px-6 py-3.5 rounded-lg font-display text-sm font-medium bg-bg-surface text-text-primary border border-border-custom hover:border-accent-gold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>OUR SERVICES</span>
+              <button onClick={() => setCurrentPage('services')} className="px-6 py-3.5 rounded-lg font-display text-sm font-medium bg-bg-surface border border-border-custom text-text-primary hover:border-accent-gold transition-colors">
+                Explore our services <ArrowDown className="inline ml-2 w-4 h-4" />
               </button>
             </div>
-
-            {/* High-fidelity Integration Matrix block to balance the height */}
-            <div className="w-full mt-6 pt-6 border-t border-border-custom/50">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-text-secondary block mb-3">Enterprise Software & Data Ecosystem Integration</span>
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-                <div className="bg-bg-surface/50 border border-border-custom/60 rounded px-3 py-2 text-center flex flex-col items-center justify-center">
-                  <Database className="w-4 h-4 text-brand-primary mb-1" />
-                  <span className="font-mono text-[9px] text-text-primary">Snowflake</span>
-                </div>
-                <div className="bg-bg-surface/50 border border-border-custom/60 rounded px-3 py-2 text-center flex flex-col items-center justify-center">
-                  <Activity className="w-4 h-4 text-accent-gold mb-1" />
-                  <span className="font-mono text-[9px] text-text-primary">Power BI</span>
-                </div>
-                <div className="bg-bg-surface/50 border border-border-custom/60 rounded px-3 py-2 text-center flex flex-col items-center justify-center">
-                  <Cpu className="w-4 h-4 text-green-500 mb-1" />
-                  <span className="font-mono text-[9px] text-text-primary">Python</span>
-                </div>
-                <div className="bg-bg-surface/50 border border-border-custom/60 rounded px-3 py-2 text-center flex flex-col items-center justify-center">
-                  <Layers className="w-4 h-4 text-brand-secondary mb-1" />
-                  <span className="font-mono text-[9px] text-text-primary">PostgreSQL</span>
-                </div>
-                <div className="bg-bg-surface/50 border border-border-custom/60 rounded px-3 py-2 text-center flex flex-col items-center justify-center">
-                  <Shield className="w-4 h-4 text-indigo-400 mb-1" />
-                  <span className="font-mono text-[9px] text-text-primary">AWS Cloud</span>
-                </div>
-                <div className="bg-bg-surface/50 border border-border-custom/60 rounded px-3 py-2 text-center flex flex-col items-center justify-center">
-                  <Terminal className="w-4 h-4 text-teal-400 mb-1" />
-                  <span className="font-mono text-[9px] text-text-primary">React & TS</span>
-                </div>
+            <div className="w-full mt-5 pt-5 border-t border-border-custom/60">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-text-secondary block mb-3">Tools and technologies</span>
+              <div className="flex flex-wrap gap-3 text-xs font-mono text-text-primary">
+                {[['Snowflake', Database], ['Power BI', BarChart3], ['Python', Zap], ['PostgreSQL', Layers], ['AWS Cloud', Shield], ['React & TypeScript', Terminal]].map(([label, Icon]) => {
+                  const TechIcon = Icon as React.ComponentType<{ className?: string }>;
+                  return <span key={label as string} className="inline-flex items-center gap-2 rounded-lg border border-border-custom bg-bg-surface/70 px-3 py-2"><TechIcon className="w-4 h-4 text-accent-gold" />{label as string}</span>;
+                })}
               </div>
             </div>
           </div>
-
-          {/* Hero right simulated live graph dashboard widget */}
-          <div className="lg:col-span-5 w-full">
-            <DashboardDemo />
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Trust signal ribbons */}
-      <section className="bg-bg-surface/50 border-y border-border-custom py-8">
-        <div className="max-w-7xl mx-auto px-6 flex flex-wrap justify-between items-center gap-8 md:gap-4">
-          <div className="flex items-center gap-3">
-            <Shield className="w-5 h-5 text-accent-gold" />
-            <div className="flex flex-col">
-              <span className="font-mono text-xs text-text-primary uppercase tracking-wider font-semibold">SOC-2 Type II</span>
-              <span className="font-mono text-[9px] text-text-secondary uppercase">Ready Architectures</span>
+          <div className="lg:col-span-5 rounded-2xl border border-border-custom bg-bg-surface/70 p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-border-custom pb-4 mb-5">
+              <span className="font-mono text-xs uppercase tracking-widest text-text-secondary">Systems overview</span>
+              <span className="flex items-center gap-2 text-xs text-green-400"><span className="w-2 h-2 rounded-full bg-green-400" /> Online</span>
             </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Zap className="w-5 h-5 text-brand-primary" />
-            <div className="flex flex-col">
-              <span className="font-mono text-xs text-text-primary uppercase tracking-wider font-semibold">100% OWNERSHIP</span>
-              <span className="font-mono text-[9px] text-text-secondary uppercase">Complete Source Code Transfer</span>
+            <div className="grid grid-cols-2 gap-3">
+              {[['Data systems', 'Connected', Database], ['Automation', 'Running', Zap], ['Web platforms', 'Optimized', Globe2], ['Security', 'Protected', Shield]].map(([title, status, Icon]) => {
+                const StatusIcon = Icon as React.ComponentType<{ className?: string }>;
+                return <div key={title as string} className="rounded-xl bg-bg-dark border border-border-custom p-4"><StatusIcon className="w-5 h-5 text-brand-secondary mb-4" /><div className="text-sm font-medium">{title as string}</div><div className="text-xs text-text-secondary mt-1">{status as string}</div></div>;
+              })}
             </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <RefreshCw className="w-5 h-5 text-green-500 animate-spin-slow" />
-            <div className="flex flex-col">
-              <span className="font-mono text-xs text-text-primary uppercase tracking-wider font-semibold">PARTNER LED</span>
-              <span className="font-mono text-[9px] text-text-secondary uppercase">Direct ex-Enterprise Leads Only</span>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Layers className="w-5 h-5 text-brand-secondary" />
-            <div className="flex flex-col">
-              <span className="font-mono text-xs text-text-primary uppercase tracking-wider font-semibold">TYPE-SAFE SPEC</span>
-              <span className="font-mono text-[9px] text-text-secondary uppercase">TypeScript, Next.js & React</span>
+            <div className="mt-4 rounded-xl border border-border-custom bg-bg-dark p-4">
+              <div className="flex justify-between text-xs text-text-secondary mb-3"><span>Delivery pipeline</span><span className="text-accent-gold">On track</span></div>
+              <div className="h-2 rounded-full bg-border-custom overflow-hidden"><div className="h-full w-4/5 rounded-full bg-gradient-to-r from-brand-primary to-accent-gold" /></div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Core Pillars overviews */}
-      <section className="py-24 max-w-7xl mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto mb-16 flex flex-col gap-4">
-          <span className="font-mono text-xs text-accent-gold uppercase tracking-widest font-semibold font-medium">Capabilities</span>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary">
-            We solve operational bottlenecks through precision technology.
-          </h2>
-          <p className="text-text-secondary text-sm">
-            We work without agency bloat. Our senior partners design and build production-ready systems directly for your team.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <CardGlass className="flex flex-col justify-between h-full group">
-            <div>
-              <div className="w-12 h-12 rounded-lg bg-bg-dark border border-border-custom flex items-center justify-center mb-6 group-hover:border-brand-primary transition-colors duration-300">
-                <Terminal className="w-5 h-5 text-brand-primary" />
-              </div>
-              <h3 className="font-display font-semibold text-lg text-text-primary mb-3">Web, Software & Product Engineering</h3>
-              <p className="text-text-secondary text-sm leading-relaxed mb-6">
-                We design and build custom web platforms, corporate websites, SaaS applications, and enterprise software. Our team uses modern React, Next.js, and TypeScript to deploy fast, scalable cloud solutions.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <BadgeTech>Next.js</BadgeTech>
-              <BadgeTech>TypeScript</BadgeTech>
-              <BadgeTech>AWS Cloud</BadgeTech>
-            </div>
-          </CardGlass>
-
-          <CardGlass className="flex flex-col justify-between h-full group">
-            <div>
-              <div className="w-12 h-12 rounded-lg bg-bg-dark border border-border-custom flex items-center justify-center mb-6 group-hover:border-brand-primary transition-colors duration-300">
-                <Zap className="w-5 h-5 text-accent-gold" />
-              </div>
-              <h3 className="font-display font-semibold text-lg text-text-primary mb-3">AI Automation & Tech Consulting</h3>
-              <p className="text-text-secondary text-sm leading-relaxed mb-6">
-                Replace repetitive manual workflows with custom AI integrations, automated webhooks, and secure CRM-ERP connections that run reliably 24/7.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <BadgeTech>Python</BadgeTech>
-              <BadgeTech>API Handlers</BadgeTech>
-              <BadgeTech>Workflow Webhooks</BadgeTech>
-            </div>
-          </CardGlass>
-
-          <CardGlass className="flex flex-col justify-between h-full group">
-            <div>
-              <div className="w-12 h-12 rounded-lg bg-bg-dark border border-border-custom flex items-center justify-center mb-6 group-hover:border-brand-primary transition-colors duration-300">
-                <Layers className="w-5 h-5 text-green-500" />
-              </div>
-              <h3 className="font-display font-semibold text-lg text-text-primary mb-3">Data Analytics & BI</h3>
-              <p className="text-text-secondary text-sm leading-relaxed mb-6">
-                We design optimized database schemas and data pipelines, delivering fast query speeds inside Power BI, Tableau, and custom web dashboards.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <BadgeTech>Power BI</BadgeTech>
-              <BadgeTech>Snowflake</BadgeTech>
-              <BadgeTech>SQL Tuning</BadgeTech>
-            </div>
-          </CardGlass>
+      <section className="bg-bg-surface/50 border-y border-border-custom py-7">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {[[Shield, 'Secure by design'], [Zap, 'Automation that scales'], [Layers, 'Modern technology'], [Database, 'Data-led decisions']].map(([Icon, text]) => {
+            const TrustIcon = Icon as React.ComponentType<{ className?: string }>;
+            return <div key={text as string} className="flex items-center justify-center gap-3"><TrustIcon className="w-5 h-5 text-accent-gold" /><span className="text-sm text-text-secondary">{text as string}</span></div>;
+          })}
         </div>
       </section>
 
-
-      {/* 5. Unified CTA Block */}
-      <section className="py-24 max-w-7xl mx-auto px-6">
-        <div className="bg-gradient-to-br from-bg-surface to-bg-dark border border-border-custom rounded-2xl p-8 sm:p-16 text-center flex flex-col items-center gap-6 relative overflow-hidden shadow-2xl">
-          <div className="absolute -right-24 -bottom-24 w-72 h-72 rounded-full bg-brand-primary/10 blur-3xl pointer-events-none" />
-
-          <span className="font-mono text-xs text-accent-gold uppercase tracking-widest font-semibold">Architectural Handoff</span>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-text-primary max-w-2xl">
-            Ready to solve your organization's technical bottleneck?
-          </h2>
-          <p className="text-text-secondary text-sm sm:text-base leading-relaxed max-w-xl">
-            Book a 30-minute Partner-Led Architecture Audit. We will review your web platforms, custom software setups, automated workflows, and data pipelines directly.
-          </p>
-          <button
-            onClick={() => setIsAuditOpen(true)}
-            className="px-8 py-4 rounded-lg font-display text-sm font-semibold bg-brand-primary text-text-primary hover:bg-brand-secondary transition-all duration-300 shadow-[0_0_20px_rgba(79,70,229,0.25)] hover:scale-[1.02] cursor-pointer animate-pulse-slow"
-          >
-            Schedule Your Architecture Audit
-          </button>
+      <section id="company-links" className="scroll-mt-24 py-20 max-w-7xl mx-auto px-6 w-full">
+        {sectionHeading('Company links', 'Explore Insight Forge', 'Browse our company page and resources right here, or open the link hub in a new tab.')}
+        <div className="overflow-hidden rounded-2xl border border-border-custom bg-bg-surface shadow-2xl">
+          <div className="flex items-center gap-3 border-b border-border-custom bg-[#101115] px-4 py-3">
+            <div className="flex gap-1.5" aria-hidden="true"><span className="w-2.5 h-2.5 rounded-full bg-red-400/80" /><span className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" /><span className="w-2.5 h-2.5 rounded-full bg-green-400/80" /></div>
+            <div className="flex-1 truncate rounded-md border border-border-custom bg-bg-dark px-3 py-2 font-mono text-xs text-text-secondary">https://links.insight-forge.site/</div>
+            <a href="https://links.insight-forge.site/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-3 py-2 text-xs font-medium text-white hover:bg-brand-secondary transition-colors">
+              Open <ArrowUpRight className="w-3.5 h-3.5" /><span className="sr-only"> company links in a new tab</span>
+            </a>
+          </div>
+          <iframe title="Insight Forge company links" src="https://links.insight-forge.site/" loading="lazy" className="block h-[560px] w-full bg-white" referrerPolicy="strict-origin-when-cross-origin" />
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border-custom px-5 py-4">
+            <p className="text-xs text-text-secondary">Company links and brochure resources. If the preview is unavailable, open the link directly.</p>
+            <a href="https://links.insight-forge.site/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-accent-gold hover:text-white transition-colors">View company links / brochure <ArrowUpRight className="w-4 h-4" /></a>
+          </div>
         </div>
       </section>
+
+      <section id="about" className="scroll-mt-24 border-t border-border-custom/70"><div className="max-w-7xl mx-auto px-6 pt-16">{sectionHeading('The partnership', 'Senior expertise, working directly with you', 'Meet the people behind Insight Forge and learn how we approach every engagement.')}</div><About setCurrentPage={setCurrentPage} /></section>
+      <section id="services" className="scroll-mt-24 border-t border-border-custom/70"><Services /></section>
+      <section id="portfolio" className="scroll-mt-24 border-t border-border-custom/70"><Portfolio /></section>
+      <section id="insights" className="scroll-mt-24 border-t border-border-custom/70"><Insights /></section>
+      <section id="contact" className="scroll-mt-24 border-t border-border-custom/70"><Contact /></section>
     </div>
   );
 };
