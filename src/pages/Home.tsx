@@ -6,6 +6,7 @@ import { Portfolio } from './Portfolio';
 import { Insights } from './Insights';
 import { Contact } from './Contact';
 import { AuditModal } from '../components/ui/AuditModal';
+import { DashboardDemo } from '../components/sandbox/DashboardDemo';
 
 interface HomeProps {
   setCurrentPage: (page: string) => void;
@@ -58,22 +59,7 @@ export const Home: React.FC<HomeProps> = ({ setCurrentPage }) => {
               </div>
             </div>
           </div>
-          <div className="lg:col-span-5 rounded-2xl border border-border-custom bg-bg-surface/70 p-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-border-custom pb-4 mb-5">
-              <span className="font-mono text-xs uppercase tracking-widest text-text-secondary">Systems overview</span>
-              <span className="flex items-center gap-2 text-xs text-green-400"><span className="w-2 h-2 rounded-full bg-green-400" /> Online</span>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              {[['Data systems', 'Connected', Database], ['Automation', 'Running', Zap], ['Web platforms', 'Optimized', Globe2], ['Security', 'Protected', Shield]].map(([title, status, Icon]) => {
-                const StatusIcon = Icon as React.ComponentType<{ className?: string }>;
-                return <div key={title as string} className="rounded-xl bg-bg-dark border border-border-custom p-4"><StatusIcon className="w-5 h-5 text-brand-secondary mb-4" /><div className="text-sm font-medium">{title as string}</div><div className="text-xs text-text-secondary mt-1">{status as string}</div></div>;
-              })}
-            </div>
-            <div className="mt-4 rounded-xl border border-border-custom bg-bg-dark p-4">
-              <div className="flex justify-between text-xs text-text-secondary mb-3"><span>Delivery pipeline</span><span className="text-accent-gold">On track</span></div>
-              <div className="h-2 rounded-full bg-border-custom overflow-hidden"><div className="h-full w-4/5 rounded-full bg-gradient-to-r from-brand-primary to-accent-gold" /></div>
-            </div>
-          </div>
+          <div className="lg:col-span-5 w-full min-w-0"><DashboardDemo /></div>
         </div>
       </section>
 
@@ -92,9 +78,7 @@ export const Home: React.FC<HomeProps> = ({ setCurrentPage }) => {
           <div className="flex items-center gap-3 border-b border-border-custom bg-[#101115] px-4 py-3">
             <div className="flex gap-1.5 shrink-0" aria-hidden="true"><span className="w-2.5 h-2.5 rounded-full bg-red-400/80" /><span className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" /><span className="w-2.5 h-2.5 rounded-full bg-green-400/80" /></div>
             <div className="flex-1 truncate rounded-md border border-border-custom bg-bg-dark px-3 py-2 font-mono text-xs text-text-secondary">https://links.insight-forge.site/</div>
-            <a href="https://links.insight-forge.site/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-3 py-2 text-xs font-medium text-white hover:bg-brand-secondary transition-colors">
-              Open <ArrowUpRight className="w-3.5 h-3.5" /><span className="sr-only"> company links in a new tab</span>
-            </a>
+            <a href="https://links.insight-forge.site/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-brand-primary px-3 py-2 text-xs font-medium text-white hover:bg-brand-secondary transition-colors">Open <ArrowUpRight className="w-3.5 h-3.5" /><span className="sr-only"> company links in a new tab</span></a>
           </div>
           <div className="bg-[#0d0e11] p-5 sm:p-8 lg:p-10">
             <div className="mx-auto max-w-4xl">
@@ -117,14 +101,10 @@ export const Home: React.FC<HomeProps> = ({ setCurrentPage }) => {
               </div>
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border-custom px-5 py-4">
-            <p className="text-xs text-text-secondary">Open the link hub or view and download the service catalogue PDF.</p>
-            <a href="https://links.insight-forge.site/Insight-Forge-Service-Catalogue.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-accent-gold hover:text-white transition-colors">View service catalogue <ArrowUpRight className="w-4 h-4" /></a>
-          </div>
         </div>
       </section>
 
-      <section id="about" className="scroll-mt-24 border-t border-border-custom/70"><div className="max-w-7xl mx-auto px-6 pt-16">{sectionHeading('The partnership', 'Senior expertise, working directly with you', 'Meet the people behind Insight Forge and learn how we approach every engagement.')}</div><About setCurrentPage={setCurrentPage} /></section>
+      <section id="about" className="scroll-mt-24 border-t border-border-custom/70"><About setCurrentPage={setCurrentPage} /></section>
       <section id="services" className="scroll-mt-24 border-t border-border-custom/70"><Services /></section>
       <section id="portfolio" className="scroll-mt-24 border-t border-border-custom/70"><Portfolio /></section>
       <section id="insights" className="scroll-mt-24 border-t border-border-custom/70"><Insights /></section>

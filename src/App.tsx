@@ -6,15 +6,8 @@ import { Home } from './pages/Home';
 
 const sections = ['home', 'about', 'services', 'portfolio', 'insights', 'contact'];
 
-function sectionFromLocation() {
-  const hash = window.location.hash.replace(/^#/, '').toLowerCase();
-  const path = window.location.pathname.replace(/^\//, '').toLowerCase();
-  const candidate = hash || path;
-  return sections.includes(candidate) ? candidate : 'home';
-}
-
 export default function App() {
-  const [currentPage, setCurrentPage] = useState(sectionFromLocation);
+  const [currentPage, setCurrentPage] = useState('home');
 
   const handlePageChange = (page: string) => {
     const section = sections.includes(page) ? page : 'home';
@@ -27,15 +20,16 @@ export default function App() {
   };
 
   useEffect(() => {
+    // Always start at the hero after a fresh load, while keeping in-page nav/history functional.
+    if (window.location.pathname !== '/' || window.location.hash) {
+      window.history.replaceState({}, '', '/');
+    }
+
     const syncLocation = () => {
-      const section = sectionFromLocation();
+      const section = sections.find(item => window.location.hash === `#${item}`) || 'home';
       setCurrentPage(section);
       document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
-    const initialSection = sectionFromLocation();
-    if (initialSection !== 'home') {
-      requestAnimationFrame(() => document.getElementById(initialSection)?.scrollIntoView());
-    }
     window.addEventListener('popstate', syncLocation);
     window.addEventListener('hashchange', syncLocation);
     return () => {
