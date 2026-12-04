@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { Header } from './components/global/Header';
 import { Footer } from './components/global/Footer';
 import { WhatsAppButton } from './components/ui/WhatsAppButton';
@@ -19,12 +19,16 @@ export default function App() {
     document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  useEffect(() => {
-    // Always start at the hero after a fresh load, while keeping in-page nav/history functional.
+  useLayoutEffect(() => {
+    // Prevent browser scroll restoration from reopening the page halfway down after refresh.
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
     if (window.location.pathname !== '/' || window.location.hash) {
       window.history.replaceState({}, '', '/');
     }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
 
+  useEffect(() => {
     const syncLocation = () => {
       const section = sections.find(item => window.location.hash === `#${item}`) || 'home';
       setCurrentPage(section);
@@ -53,9 +57,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-bg-dark text-text-primary flex flex-col selection:bg-brand-primary selection:text-text-primary">
       <Header currentPage={currentPage} setCurrentPage={handlePageChange} />
-      <main className="flex-1">
-        <Home setCurrentPage={handlePageChange} />
-      </main>
+      <main className="flex-1"><Home setCurrentPage={handlePageChange} /></main>
       <Footer setCurrentPage={handlePageChange} />
       <WhatsAppButton />
     </div>

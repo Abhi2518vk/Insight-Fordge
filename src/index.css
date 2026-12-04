@@ -23,17 +23,10 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  /* Prevent elements from exceeding viewport bounds on small mobile screens */
-  *, ::before, ::after {
-    box-sizing: border-box;
-  }
-
-  a, button, input, select, textarea {
-    touch-action: manipulation;
-  }
+  *, ::before, ::after { box-sizing: border-box; }
+  a, button, input, select, textarea { touch-action: manipulation; }
 }
 
-/* Custom design configurations in Tailwind v4 syntax */
 @theme {
   --color-bg-dark: #0A0B0D;
   --color-bg-surface: #121418;
@@ -43,51 +36,43 @@
   --color-accent-gold: #C5A880;
   --color-text-primary: #F3F4F6;
   --color-text-secondary: #9CA3AF;
-
   --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 }
 
-/* Custom glow animations for our Elite Digital Obsidian Forge */
 @keyframes forge-pulse {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(79, 70, 229, 0.1);
-  }
-  50% {
-    box-shadow: 0 0 25px rgba(79, 70, 229, 0.25);
-  }
+  0%, 100% { box-shadow: 0 0 15px rgba(79, 70, 229, 0.1); }
+  50% { box-shadow: 0 0 25px rgba(79, 70, 229, 0.25); }
 }
-
-.animate-forge {
-  animation: forge-pulse 4s infinite ease-in-out;
-}
+.animate-forge { animation: forge-pulse 4s infinite ease-in-out; }
 
 @keyframes line-draw {
-  from {
-    stroke-dashoffset: 500;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
+  from { stroke-dashoffset: 500; }
+  to { stroke-dashoffset: 0; }
+}
+.animate-line-draw { stroke-dasharray: 500; animation: line-draw 15s linear infinite; }
+
+/* Give interactive cards and service choices a consistent blue hover highlight. */
+.glass-card:hover {
+  background-color: rgba(24, 28, 48, 0.96);
+  border-color: rgba(79, 70, 229, 0.8);
+  box-shadow: 0 12px 36px rgba(79, 70, 229, 0.18);
+}
+#services button:hover,
+header nav button:hover {
+  background-color: rgba(79, 70, 229, 0.16);
+  border-color: rgba(79, 70, 229, 0.7);
+  box-shadow: 0 8px 26px rgba(79, 70, 229, 0.14);
 }
 
-.animate-line-draw {
-  stroke-dasharray: 500;
-  animation: line-draw 15s linear infinite;
+/* The fourth portfolio case study is the Student Peer Dashboard shown in the supplied screenshot. */
+#portfolio > div > .flex.flex-col.gap-16 > :nth-child(4) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Hide default scrollbars for premium look but keep scrolling functional */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0A0B0D;
-}
-::-webkit-scrollbar-thumb {
-  background: #22252C;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #4F46E5;
-}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0A0B0D; }
+::-webkit-scrollbar-thumb { background: #22252C; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4F46E5; }
