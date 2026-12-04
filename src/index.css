@@ -17,7 +17,7 @@
 @keyframes line-draw { from { stroke-dashoffset: 500; } to { stroke-dashoffset: 0; } }
 .animate-line-draw { stroke-dasharray: 500; animation: line-draw 15s linear infinite; }
 
-/* Restrict the blue edge glow to the three service pillar cards. Hover previews the glow; clicking selects and moves it. */
+/* The interactive blue edge glow belongs only to service pillar cards. */
 #services .service-pillar-card:hover,
 #services .service-pillar-card:focus-visible,
 #services .service-pillar-card.is-active {
@@ -26,6 +26,17 @@
 }
 #services .service-pillar-card:hover,
 #services .service-pillar-card.is-active { background-color: #121418; }
+
+/* Match the subtle blue edge illumination on the Company Links cards when hovered/focused. */
+#company-links .grid.grid-cols-1 > div:hover,
+#company-links .grid.grid-cols-1 > div:focus-within {
+  border-color: rgba(79, 70, 229, 0.72);
+  box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.14), 0 10px 28px rgba(79, 70, 229, 0.12);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+/* Remove the Student Peer Dashboard project (fourth case study) from the rendered portfolio. */
+#portfolio > div > .flex.flex-col.gap-16 > :nth-child(4) { display: none; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
