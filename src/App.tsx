@@ -32,11 +32,13 @@ export default function App() {
 
   useEffect(() => {
     const portfolio = document.getElementById('portfolio');
-    if (!portfolio) return;
+    const caseList = portfolio?.querySelector('.flex.flex-col.gap-16');
+    if (!portfolio || !caseList?.parentElement) return;
 
     const projectSlot = document.createElement('div');
-    projectSlot.className = 'portfolio-client-project';
-    portfolio.appendChild(projectSlot);
+    projectSlot.className = 'portfolio-client-project mb-10';
+    // Place Skylark immediately before the case studies, so it appears above Picko.
+    caseList.parentElement.insertBefore(projectSlot, caseList);
     setPortfolioContainer(projectSlot);
 
     return () => {
