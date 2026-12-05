@@ -23,26 +23,50 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) =
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-bg-dark/95 backdrop-blur-md border-b border-border-custom">
-      <div className="max-w-7xl mx-auto px-6 min-h-20 flex items-center justify-between gap-5">
-        <button onClick={() => navigate('home')} className="flex items-center gap-3 text-left group">
-          <div className="h-11 w-11 rounded-lg border border-border-custom bg-bg-surface p-1 group-hover:border-brand-primary transition-colors">
-            <img src="/logo.png" alt="Insight Forge" width="120" height="77" className="h-full w-full object-contain" />
-          </div>
-          <span className="hidden sm:flex flex-col"><span className="font-display font-semibold tracking-wide text-text-primary text-base">INSIGHT FORGE</span><span className="font-mono text-[9px] text-accent-gold tracking-wider uppercase">Technology & systems</span></span>
+    <header className="sticky top-0 z-50 border-b border-border-custom bg-bg-dark/95 backdrop-blur-md">
+      <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <button onClick={() => navigate('home')} className="group flex min-h-11 items-center gap-3 text-left" aria-label="Insight Forge home">
+          <span className="h-11 w-11 rounded-lg border border-border-custom bg-bg-surface p-1 transition-colors group-hover:border-brand-primary">
+            <img src="/logo.webp" alt="" width="120" height="77" fetchPriority="high" decoding="async" className="h-full w-full object-contain" />
+          </span>
+          <span className="hidden flex-col sm:flex">
+            <span className="font-display text-base font-semibold tracking-wide text-text-primary">INSIGHT FORGE</span>
+            <span className="font-mono text-[9px] uppercase tracking-widest text-accent-gold">Systems &amp; Intelligence</span>
+          </span>
         </button>
 
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
-          {navItems.map(item => <button key={item.id} onClick={() => navigate(item.id)} aria-current={currentPage === item.id ? 'page' : undefined} className={`px-3 py-2 rounded-md font-display text-sm transition-colors ${currentPage === item.id ? 'text-accent-gold bg-bg-surface/70 border border-border-custom/60' : 'text-text-secondary hover:text-text-primary hover:bg-bg-surface/30'}`}>{item.name}</button>)}
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          {navItems.map(item => (
+            <button key={item.id} onClick={() => navigate(item.id)} aria-current={currentPage === item.id ? 'page' : undefined} className={`min-h-11 rounded-md px-3 py-2 font-display text-sm transition-colors ${currentPage === item.id ? 'bg-brand-primary/10 text-accent-gold' : 'text-text-secondary hover:bg-bg-surface hover:text-text-primary'}`}>
+              {item.name}
+            </button>
+          ))}
         </nav>
 
-        <button onClick={() => setMobileMenuOpen(open => !open)} className="lg:hidden min-h-11 min-w-11 flex items-center justify-center text-text-secondary hover:text-text-primary" aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileMenuOpen}>
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        <button
+          onClick={() => setMobileMenuOpen(open => !open)}
+          className="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-text-secondary hover:bg-bg-surface hover:text-text-primary lg:hidden"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+        >
+          {mobileMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
         </button>
-        <button onClick={() => navigate('contact')} className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-xs text-accent-gold border border-accent-gold/30 hover:border-accent-gold hover:bg-accent-gold/10 transition-colors"><Terminal className="w-4 h-4" /> Contact us</button>
+
+        <button onClick={() => navigate('contact')} className="hidden min-h-11 items-center gap-2 rounded-lg border border-accent-gold/30 px-4 py-2 font-mono text-xs text-accent-gold transition-colors hover:border-accent-gold hover:bg-accent-gold/10 lg:inline-flex">
+          <Terminal className="h-4 w-4" aria-hidden="true" /> Start a project
+        </button>
       </div>
 
-      {mobileMenuOpen && <nav className="lg:hidden border-t border-border-custom bg-bg-surface px-6 py-4 shadow-xl" aria-label="Mobile navigation"><div className="flex flex-col gap-2">{navItems.map(item => <button key={item.id} onClick={() => navigate(item.id)} className={`w-full text-left py-3 px-4 rounded-lg text-sm ${currentPage === item.id ? 'text-accent-gold bg-bg-dark border border-border-custom' : 'text-text-secondary hover:text-text-primary'}`}>{item.name}</button>)}<button onClick={() => navigate('contact')} className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-accent-gold/30 py-3 text-sm text-accent-gold"><Terminal className="w-4 h-4" /> Contact us</button></div></nav>}
+      <nav id="mobile-navigation" className={`${mobileMenuOpen ? 'block' : 'hidden'} border-t border-border-custom bg-bg-surface px-4 py-4 shadow-xl lg:hidden`} aria-label="Mobile navigation">
+        <div className="mx-auto flex max-w-7xl flex-col gap-1">
+          {navItems.map(item => (
+            <button key={item.id} onClick={() => navigate(item.id)} aria-current={currentPage === item.id ? 'page' : undefined} className={`min-h-11 rounded-lg px-4 py-3 text-left font-display text-sm transition-colors ${currentPage === item.id ? 'bg-brand-primary/10 text-accent-gold' : 'text-text-secondary hover:bg-bg-dark hover:text-text-primary'}`}>
+              {item.name}
+            </button>
+          ))}
+        </div>
+      </nav>
     </header>
   );
 };
